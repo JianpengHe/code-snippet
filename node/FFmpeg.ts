@@ -1,6 +1,6 @@
 import * as child_process from "child_process";
 import { MyEvent } from "../common/手写事件";
-import { RecvStream } from "../../tools/dist/node/RecvStream";
+import { RecvStream } from "../../tools/dist/byte/RecvStream";
 
 export type IFFmpegEvent = {
   info: (info: IFFmpegInfo) => void;

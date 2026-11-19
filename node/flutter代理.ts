@@ -1,6 +1,6 @@
-import { socks5 } from "../../tools/dist/node/systemNetworkSettings";
-import { TcpProxy } from "../../tools/dist/node/TcpProxy";
-import { DnsServer } from "../../tools/dist/node/dnsService";
+import { socks5 } from "../../tools/dist/util/systemNetworkSettings";
+import { TcpProxy } from "../../tools/dist/net/TcpProxy";
+import { DnsServer } from "../../tools/dist/net/dnsService";
 
 const port = 443;
 const tcpProxy = new TcpProxy(new DnsServer());

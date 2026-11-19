@@ -2,7 +2,7 @@ import * as stream from "stream";
 import * as path from "path";
 import * as fs from "fs";
 import * as crypto from "crypto";
-import { RecvStreamPro } from "../../tools/dist/node/RecvStreamPro";
+import { RecvStreamPro } from "../../tools/dist/byte/RecvStreamPro";
 
 export type IAddFile = {
   fullPath?: string;

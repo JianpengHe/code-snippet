@@ -1,7 +1,7 @@
 import * as crypto from "crypto";
 import * as https from "https";
 import * as stream from "stream";
-import { XML } from "../../tools/dist/node/XML";
+import { XML } from "../../tools/dist/byte/XML";
 
 import type * as http from "http";
 // 定义 XML 解析中需要处理成数组的路径节点
