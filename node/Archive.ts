@@ -235,13 +235,11 @@ class UnPackage extends RecvStreamPro {
   }
   private async read() {
     while (!this.isFinal) {
-      let headInfoBuf = this.readBuffer(24);
+      let headInfoBuf = this.readBuffer(24, true);
       headInfoBuf = (headInfoBuf.constructor === Promise ? await headInfoBuf : headInfoBuf) as Buffer;
-      if (headInfoBuf.length !== 24) {
-        /** 结束了 */
-        this.onEnd();
-        return;
-      }
+      if (headInfoBuf.length === 0) break;
+      if (headInfoBuf.length !== 24) throw new Error(`包头数据不完整，预期24字节，实际读取${headInfoBuf.length}字节`);
+
       // console.log(headInfoBuf);
       const fileInfo: IFileInfo = {
         fileSize: headInfoBuf.readIntLE(0, 6),
@@ -296,6 +294,8 @@ class UnPackage extends RecvStreamPro {
         if (onFileReturn) await onFileReturn;
       }
     }
+    /** 结束了 */
+    await this.onEnd();
   }
   private utimesDirs: Map<string, { atime: Date; mtime: Date; ctime: Date }> = new Map();
   private onFileInfo(fileInfo: IFileInfo) {
