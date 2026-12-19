@@ -41,13 +41,14 @@ export class MatchPartner<T extends object, ID = string> {
       console.log("匹配成功", id, partnerId);
       this.partnerIdMap.set(obj, partnerId);
       this.partnerIdMap.set(partnerObj, id);
-      break;
+      return partnerObj;
+      // break;
     }
     if (partnerId === undefined) {
       console.log("暂无配对对象，等待匹配，当前匹配队列长度", this.waitingQueue.length);
       this.waitingQueue.push(id);
     }
-    return this;
+    return null;
   }
 
   /**
